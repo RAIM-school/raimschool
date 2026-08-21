@@ -1,0 +1,3905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>RAIM School Management</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f4f7fb;
+    color:#172033;
+}
+
+button,input,select,textarea{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+.hidden{
+    display:none!important;
+}
+
+/* PUBLIC */
+
+header{
+    height:70px;
+    background:white;
+    border-bottom:1px solid #ddd;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 7%;
+}
+
+.logo{
+    font-size:29px;
+    font-weight:800;
+    color:#3157d5;
+}
+
+nav{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#444;
+}
+
+.btn{
+    border:0;
+    border-radius:8px;
+    padding:11px 18px;
+    font-weight:bold;
+}
+
+.primary{
+    background:#3157d5;
+    color:white;
+}
+
+.hero{
+    min-height:500px;
+    padding:80px 8%;
+    display:flex;
+    align-items:center;
+    gap:40px;
+    background:linear-gradient(135deg,#fff,#edf2ff);
+}
+
+.heroText{
+    width:60%;
+}
+
+.heroText h1{
+    font-size:50px;
+    margin:15px 0;
+}
+
+.heroText h1 span{
+    color:#3157d5;
+}
+
+.heroText p{
+    color:#64748b;
+    line-height:1.7;
+    font-size:18px;
+}
+
+.heroCard{
+    width:40%;
+    background:white;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 15px 40px #ccd3e0;
+}
+
+.section{
+    padding:70px 8%;
+}
+
+.sectionTitle{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.feature{
+    background:white;
+    border:1px solid #ddd;
+    border-radius:15px;
+    padding:25px;
+}
+
+.feature p{
+    color:#64748b;
+    line-height:1.6;
+}
+
+footer{
+    background:#111827;
+    color:#aaa;
+    padding:25px;
+    text-align:center;
+}
+
+/* LOGIN */
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:#0008;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:9999;
+    padding:20px;
+}
+
+.loginBox{
+    background:white;
+    width:410px;
+    max-width:100%;
+    padding:30px;
+    border-radius:18px;
+    position:relative;
+}
+
+.close{
+    position:absolute;
+    right:16px;
+    top:7px;
+    font-size:29px;
+    color:#777;
+    cursor:pointer;
+}
+
+.roles{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:7px;
+    margin:20px 0;
+}
+
+.role{
+    border:1px solid #ddd;
+    background:#f7f8fa;
+    padding:10px;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+.role.active{
+    background:#3157d5;
+    color:white;
+}
+
+label{
+    display:block;
+    font-weight:bold;
+    font-size:14px;
+    margin:12px 0 6px;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #d5dce8;
+    border-radius:8px;
+    background:white;
+}
+
+textarea{
+    min-height:100px;
+    resize:vertical;
+}
+
+.loginButton{
+    width:100%;
+    border:0;
+    background:#3157d5;
+    color:white;
+    padding:13px;
+    border-radius:8px;
+    margin-top:17px;
+    font-weight:bold;
+}
+
+.error{
+    display:none;
+    background:#ffe5e5;
+    color:#c62828;
+    padding:10px;
+    border-radius:8px;
+    margin-top:12px;
+    text-align:center;
+}
+
+/* DASHBOARD */
+
+.dashboard{
+    display:none;
+    min-height:100vh;
+}
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    width:250px;
+    background:#111827;
+    color:white;
+    padding:20px 12px;
+    overflow-y:auto;
+    z-index:1000;
+}
+
+.sideLogo{
+    font-size:28px;
+    font-weight:800;
+    padding:5px 15px 25px;
+}
+
+.sideLogo span{
+    color:#8fa5ff;
+}
+
+.sideMenu{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+}
+
+.sideMenu button{
+    border:0;
+    background:transparent;
+    color:#bdc6d6;
+    padding:13px 15px;
+    text-align:left;
+    border-radius:8px;
+    font-weight:bold;
+    width:100%;
+}
+
+.sideMenu button:hover,
+.sideMenu button.active{
+    background:#263454;
+    color:white;
+}
+
+.logout{
+    color:#ff9e9e!important;
+    margin-top:15px;
+}
+
+.main{
+    margin-left:250px;
+    min-height:100vh;
+}
+
+.topbar{
+    height:70px;
+    background:white;
+    border-bottom:1px solid #ddd;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 25px;
+}
+
+.userTop{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.avatar{
+    width:40px;
+    height:40px;
+    background:#3157d5;
+    color:white;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+}
+
+.content{
+    padding:25px;
+}
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+.welcome{
+    background:linear-gradient(135deg,#3157d5,#607cf0);
+    color:white;
+    padding:25px;
+    border-radius:16px;
+    margin-bottom:20px;
+}
+
+.welcome p{
+    opacity:.85;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.card{
+    background:white;
+    border:1px solid #ddd;
+    border-radius:14px;
+    padding:20px;
+}
+
+.card small{
+    color:#64748b;
+}
+
+.card h2{
+    margin:8px 0;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:18px;
+}
+
+.panel{
+    background:white;
+    border:1px solid #ddd;
+    border-radius:15px;
+    padding:22px;
+    margin-bottom:18px;
+}
+
+.panel h2,
+.panel h3{
+    margin-top:0;
+}
+
+.accountGrid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.account{
+    background:#f7f9fc;
+    border:1px solid #ddd;
+    border-radius:10px;
+    padding:15px;
+}
+
+.clickable{
+    cursor:pointer;
+}
+
+.clickable:hover{
+    border-color:#3157d5;
+    background:#eef2ff;
+}
+
+.account span{
+    display:block;
+    color:#64748b;
+    font-size:13px;
+    margin-bottom:5px;
+}
+
+.list{
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+}
+
+.listItem{
+    background:#f7f9fc;
+    border-radius:9px;
+    padding:13px;
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.notice{
+    padding:12px;
+    background:#eef2ff;
+    border-radius:8px;
+    margin-top:12px;
+}
+
+.aiChat{
+    height:300px;
+    overflow:auto;
+    background:#f7f9fc;
+    border-radius:10px;
+    padding:15px;
+    margin-bottom:10px;
+}
+
+.aiMsg{
+    padding:10px 13px;
+    border-radius:12px;
+    margin-bottom:9px;
+    max-width:80%;
+}
+
+.aiBot{
+    background:#e5eaff;
+}
+
+.aiUser{
+    background:#3157d5;
+    color:white;
+    margin-left:auto;
+}
+
+.aiRow{
+    display:flex;
+    gap:8px;
+}
+
+.mobileMenu{
+    display:none;
+    border:0;
+    background:none;
+    font-size:23px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+
+    .hero{
+        flex-direction:column;
+    }
+
+    .heroText,
+    .heroCard{
+        width:100%;
+    }
+
+    .features{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .cards{
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media(max-width:650px){
+
+    header{
+        padding:0 15px;
+    }
+
+    nav a{
+        display:none;
+    }
+
+    .hero{
+        padding:50px 20px;
+    }
+
+    .heroText h1{
+        font-size:38px;
+    }
+
+    .features{
+        grid-template-columns:1fr;
+    }
+
+    .sidebar{
+        transform:translateX(-100%);
+        transition:.2s;
+    }
+
+    .sidebar.open{
+        transform:translateX(0);
+    }
+
+    .main{
+        margin-left:0;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .accountGrid{
+        grid-template-columns:1fr;
+    }
+
+    .content{
+        padding:15px;
+    }
+
+    .mobileMenu{
+        display:block;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= PUBLIC WEBSITE ================= -->
+
+<div id="publicSite">
+
+<header>
+
+<div class="logo">RAIM.</div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#features">Features</a>
+
+<button class="btn primary" onclick="openLogin()">
+Login
+</button>
+</nav>
+
+</header>
+
+<section class="hero" id="home">
+
+<div class="heroText">
+
+<strong style="color:#3157d5">
+SCHOOL MANAGEMENT SYSTEM
+</strong>
+
+<h1>
+Manage your school
+<span>better.</span>
+</h1>
+
+<p>
+RAIM provides one place for school administration,
+teachers and students to manage daily school activities.
+</p>
+
+<button class="btn primary" onclick="openLogin()">
+Open Login
+</button>
+
+</div>
+
+<div class="heroCard">
+
+<h2>RAIM School</h2>
+
+<p>School management made simple.</p>
+
+<div class="accountGrid">
+
+<div class="card">
+<strong>👨‍🎓</strong>
+<br>Students
+</div>
+
+<div class="card">
+<strong>👨‍🏫</strong>
+<br>Teachers
+</div>
+
+<div class="card">
+<strong>🛡️</strong>
+<br>Admin
+</div>
+
+<div class="card">
+<strong>📚</strong>
+<br>Learning
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section" id="features">
+
+<div class="sectionTitle">
+
+<h2>RAIM Features</h2>
+
+<p>Everything organized in one place.</p>
+
+</div>
+
+<div class="features">
+
+<div class="feature">
+
+<h2>🛡️ Admin</h2>
+
+<p>
+Create student and teacher accounts,
+manage fees and messages and view attendance.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h2>👨‍🏫 Teacher</h2>
+
+<p>
+Add homework, classwork and attendance.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h2>🎓 Student</h2>
+
+<p>
+View homework, classwork, attendance,
+fees and school messages.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 RAIM School
+</footer>
+
+</div>
+
+
+<!-- ================= LOGIN ================= -->
+
+<div class="overlay" id="loginOverlay">
+
+<div class="loginBox">
+
+<div class="close" onclick="closeLogin()">×</div>
+
+<h2>RAIM Login</h2>
+
+<p style="color:#64748b">
+Select your account type.
+</p>
+
+<div class="roles">
+
+<button id="adminRole"
+class="role active"
+onclick="selectRole('Admin')">
+Admin
+</button>
+
+<button id="teacherRole"
+class="role"
+onclick="selectRole('Teacher')">
+Teacher
+</button>
+
+<button id="studentRole"
+class="role"
+onclick="selectRole('Student')">
+Student
+</button>
+
+</div>
+
+<label>Login / Email</label>
+
+<input id="loginEmail"
+type="text"
+placeholder="Enter login">
+
+<label>Password</label>
+
+<input id="loginPassword"
+type="password"
+placeholder="Enter password">
+
+<button class="loginButton" onclick="login()">
+Login
+</button>
+
+<div id="loginError" class="error"></div>
+
+</div>
+
+</div>
+
+
+<!-- ================= DASHBOARD ================= -->
+
+<div id="dashboard" class="dashboard">
+
+<aside class="sidebar" id="sidebar">
+
+<div class="sideLogo">
+RAIM<span>.</span>
+</div>
+
+<div class="sideMenu" id="sideMenu"></div>
+
+</aside>
+
+<main class="main">
+
+<div class="topbar">
+
+<button class="mobileMenu" onclick="toggleSidebar()">
+☰
+</button>
+
+<strong id="dashboardTitle">
+Dashboard
+</strong>
+
+<div class="userTop">
+
+<div class="avatar" id="avatar">
+U
+</div>
+
+<span id="topName">
+User
+</span>
+
+</div>
+
+</div>
+
+<div class="content">
+
+
+<!-- HOME -->
+
+<section id="homePage" class="page active">
+
+<div class="welcome">
+
+<h1 id="welcomeText">
+Welcome
+</h1>
+
+<p id="welcomeSub">
+RAIM Dashboard
+</p>
+
+</div>
+
+<div class="cards" id="homeCards"></div>
+
+<div class="grid">
+
+<div class="panel">
+
+<h3>Information</h3>
+
+<div class="list" id="recentInfo"></div>
+
+</div>
+
+<div class="panel">
+
+<h3>Quick Information</h3>
+
+<div class="list" id="quickInfo"></div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PROFILE -->
+
+<section id="profilePage" class="page">
+
+<div class="panel">
+
+<h2>My Registration</h2>
+
+<div id="profileFields" class="accountGrid"></div>
+
+</div>
+
+</section>
+
+
+<!-- STUDENT ACCOUNTS -->
+
+<section id="studentsPage" class="page">
+
+<div class="panel">
+
+<h2>Student Accounts</h2>
+
+<p style="color:#64748b">
+Click a student to see registration information.
+</p>
+
+<div id="studentNames" class="accountGrid"></div>
+
+<div id="studentDetails"></div>
+
+</div>
+
+</section>
+
+
+<!-- TEACHER ACCOUNTS -->
+
+<section id="teachersPage" class="page">
+
+<div class="panel">
+
+<h2>Teacher Accounts</h2>
+
+<p style="color:#64748b">
+Click a teacher to see registration information.
+</p>
+
+<div id="teacherNames" class="accountGrid"></div>
+
+<div id="teacherDetails"></div>
+
+</div>
+
+</section>
+
+
+<!-- ADD STUDENT -->
+
+<section id="addStudentPage" class="page">
+
+<div class="panel">
+
+<h2>Add Student</h2>
+
+<p>
+Only Admin can create student accounts.
+</p>
+
+<div class="accountGrid">
+
+<div>
+
+<label>Student Name</label>
+
+<input id="studentName"
+placeholder="Student name">
+
+</div>
+
+<div>
+
+<label>Login / Email</label>
+
+<input id="studentEmail"
+placeholder="Student login">
+
+</div>
+
+<div>
+
+<label>Password</label>
+
+<input id="studentPassword"
+type="password"
+placeholder="Student password">
+
+</div>
+
+<div>
+
+<label>Phone Number</label>
+
+<input id="studentPhone"
+placeholder="Phone number">
+
+</div>
+
+<div>
+
+<label>Grade</label>
+
+<select id="studentGrade">
+
+<option>Grade 1</option>
+<option>Grade 2</option>
+<option>Grade 3</option>
+<option>Grade 4</option>
+<option>Grade 5</option>
+<option>Grade 6</option>
+<option>Grade 7</option>
+<option>Grade 8</option>
+<option>Grade 9</option>
+<option>Grade 10</option>
+<option>Grade 11</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label>Section</label>
+
+<select id="studentSection">
+
+<option>A</option>
+<option>B</option>
+<option>C</option>
+<option>D</option>
+
+</select>
+
+</div>
+
+</div>
+
+<button class="btn primary"
+style="margin-top:18px"
+onclick="registerStudent()">
+
+Create Student Account
+
+</button>
+
+<div class="notice">
+The student can log in only with this account and password.
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ADD TEACHER -->
+
+<section id="addTeacherPage" class="page">
+
+<div class="panel">
+
+<h2>Add Teacher</h2>
+
+<p>
+Only Admin can create teacher accounts.
+</p>
+
+<div class="accountGrid">
+
+<div>
+
+<label>Teacher Name</label>
+
+<input id="teacherName"
+placeholder="Teacher name">
+
+</div>
+
+<div>
+
+<label>Login / Email</label>
+
+<input id="teacherEmail"
+placeholder="Teacher login">
+
+</div>
+
+<div>
+
+<label>Password</label>
+
+<input id="teacherPassword"
+type="password"
+placeholder="Teacher password">
+
+</div>
+
+<div>
+
+<label>Phone Number</label>
+
+<input id="teacherPhone"
+placeholder="Phone number">
+
+</div>
+
+<div>
+
+<label>Subject</label>
+
+<input id="teacherSubject"
+placeholder="Subject">
+
+</div>
+
+</div>
+
+<button class="btn primary"
+style="margin-top:18px"
+onclick="registerTeacher()">
+
+Create Teacher Account
+
+</button>
+
+<div class="notice">
+The teacher can log in only with this account and password.
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ADMIN ATTENDANCE -->
+
+<section id="adminAttendancePage" class="page">
+
+<div class="panel">
+
+<h2>Attendance</h2>
+
+<div id="adminAttendanceList"
+class="list"></div>
+
+</div>
+
+</section>
+
+
+<!-- FEES -->
+
+<section id="feesPage" class="page">
+
+<div class="panel">
+
+<h2>School Fee</h2>
+
+<p style="color:#64748b">
+Select a student.
+</p>
+
+<div id="feeStudents" class="accountGrid"></div>
+
+<div id="feeDetails"></div>
+
+</div>
+
+</section>
+
+
+<!-- SEND MESSAGE -->
+
+<section id="sendMessagePage" class="page">
+
+<div class="panel">
+
+<h2>Send Message</h2>
+
+<label>Message</label>
+
+<textarea id="messageText"
+placeholder="Write your message"></textarea>
+
+<button class="btn primary"
+style="margin-top:15px"
+onclick="sendMessage()">
+
+Send Message
+
+</button>
+
+</div>
+
+<div class="panel">
+
+<h3>Sent Messages</h3>
+
+<div id="sentMessages" class="list"></div>
+
+</div>
+
+</section>
+
+
+<!-- HOMEWORK -->
+
+<section id="homeworkPage" class="page">
+
+<div class="panel">
+
+<h2>Add Homework</h2>
+
+<div class="accountGrid">
+
+<div>
+
+<label>Grade</label>
+
+<select id="hwGrade">
+
+<option>Grade 1</option>
+<option>Grade 2</option>
+<option>Grade 3</option>
+<option>Grade 4</option>
+<option>Grade 5</option>
+<option>Grade 6</option>
+<option>Grade 7</option>
+<option>Grade 8</option>
+<option>Grade 9</option>
+<option>Grade 10</option>
+<option>Grade 11</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label>Section</label>
+
+<select id="hwSection">
+
+<option>A</option>
+<option>B</option>
+<option>C</option>
+<option>D</option>
+
+</select>
+
+</div>
+
+</div>
+
+<label>Homework</label>
+
+<textarea id="hwText"
+placeholder="Write homework"></textarea>
+
+<label>Due Date</label>
+
+<input id="hwDate" type="date">
+
+<button class="btn primary"
+style="margin-top:15px"
+onclick="addHomework()">
+
+Add Homework
+
+</button>
+
+</div>
+
+<div class="panel">
+
+<h3>Homework Added By Me</h3>
+
+<div id="teacherHomeworkList"
+class="list"></div>
+
+</div>
+
+</section>
+
+
+<!-- CLASSWORK -->
+
+<section id="classworkPage" class="page">
+
+<div class="panel">
+
+<h2>Add Classwork</h2>
+
+<div class="accountGrid">
+
+<div>
+
+<label>Grade</label>
+
+<select id="cwGrade">
+
+<option>Grade 1</option>
+<option>Grade 2</option>
+<option>Grade 3</option>
+<option>Grade 4</option>
+<option>Grade 5</option>
+<option>Grade 6</option>
+<option>Grade 7</option>
+<option>Grade 8</option>
+<option>Grade 9</option>
+<option>Grade 10</option>
+<option>Grade 11</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label>Section</label>
+
+<select id="cwSection">
+
+<option>A</option>
+<option>B</option>
+<option>C</option>
+<option>D</option>
+
+</select>
+
+</div>
+
+</div>
+
+<label>Classwork</label>
+
+<textarea id="cwText"
+placeholder="Write classwork"></textarea>
+
+<button class="btn primary"
+style="margin-top:15px"
+onclick="addClasswork()">
+
+Add Classwork
+
+</button>
+
+</div>
+
+<div class="panel">
+
+<h3>Classwork Added By Me</h3>
+
+<div id="teacherClassworkList"
+class="list"></div>
+
+</div>
+
+</section>
+
+
+<!-- TEACHER ATTENDANCE -->
+
+<section id="teacherAttendancePage" class="page">
+
+<div class="panel">
+
+<h2>Mark Attendance</h2>
+
+<label>Student</label>
+
+<select id="attendanceStudent"></select>
+
+<label>Status</label>
+
+<select id="attendanceStatus">
+
+<option>Present</option>
+<option>Absent</option>
+<option>Late</option>
+
+</select>
+
+<button class="btn primary"
+style="margin-top:15px"
+onclick="markAttendance()">
+
+Save Attendance
+
+</button>
+
+</div>
+
+</section>
+
+
+<!-- STUDENT HOMEWORK -->
+
+<section id="studentHomeworkPage" class="page">
+
+<div class="panel">
+
+<h2>My Homework</h2>
+
+<div id="studentHomeworkList"
+class="list"></div>
+
+</div>
+
+</section>
+
+
+<!-- STUDENT CLASSWORK -->
+
+<section id="studentClassworkPage" class="page">
+
+<div class="panel">
+
+<h2>My Classwork</h2>
+
+<div id="studentClassworkList"
+class="list"></div>
+
+</div>
+
+</section>
+
+
+<!-- STUDENT ATTENDANCE -->
+
+<section id="studentAttendancePage" class="page">
+
+<div class="panel">
+
+<h2>My Attendance</h2>
+
+<div id="studentAttendanceList"
+class="list"></div>
+
+</div>
+
+</section>
+
+
+<!-- STUDENT FEE -->
+
+<section id="studentFeePage" class="page">
+
+<div class="panel">
+
+<h2>My School Fee</h2>
+
+<div id="studentFeeContent"></div>
+
+</div>
+
+</section>
+
+
+<!-- MESSAGES -->
+
+<section id="messagesPage" class="page">
+
+<div class="panel">
+
+<h2>Messages</h2>
+
+<div id="messageList" class="list"></div>
+
+</div>
+
+</section>
+
+
+<!-- AI -->
+
+<section id="aiPage" class="page">
+
+<div class="panel">
+
+<h2>RAIM AI Helper</h2>
+
+<div id="aiChat" class="aiChat">
+
+<div class="aiMsg aiBot">
+Hello! I am the RAIM AI Helper. Ask me a question.
+</div>
+
+</div>
+
+<div class="aiRow">
+
+<input id="aiInput"
+placeholder="Ask a question..."
+onkeydown="if(event.key==='Enter')askAI()">
+
+<button class="btn primary"
+onclick="askAI()">
+Send
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- SETTINGS -->
+
+<section id="settingsPage" class="page">
+
+<div class="panel">
+
+<h2>Account Settings</h2>
+
+<p>
+Change your account information.
+</p>
+
+<label>Name</label>
+
+<input id="settingsName">
+
+<label>Login / Email</label>
+
+<input id="settingsEmail">
+
+<label>Password</label>
+
+<input id="settingsPassword"
+type="password">
+
+<label>Phone</label>
+
+<input id="settingsPhone">
+
+<button class="btn primary"
+style="margin-top:15px"
+onclick="saveSettings()">
+
+Save Account
+
+</button>
+
+</div>
+
+</section>
+
+
+</div>
+
+</main>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+RAIM DATABASE
+===================================================== */
+
+let users =
+JSON.parse(localStorage.getItem("RAIM_USERS") || "[]");
+
+let homework =
+JSON.parse(localStorage.getItem("RAIM_HOMEWORK") || "[]");
+
+let classwork =
+JSON.parse(localStorage.getItem("RAIM_CLASSWORK") || "[]");
+
+let attendance =
+JSON.parse(localStorage.getItem("RAIM_ATTENDANCE") || "[]");
+
+let fees =
+JSON.parse(localStorage.getItem("RAIM_FEES") || "[]");
+
+let messages =
+JSON.parse(localStorage.getItem("RAIM_MESSAGES") || "[]");
+
+let adminAccount =
+JSON.parse(localStorage.getItem("RAIM_ADMIN") || "null");
+
+let currentUser=null;
+
+let selectedRole="Admin";
+
+
+/* =====================================================
+DEFAULT ADMIN
+===================================================== */
+
+if(!adminAccount){
+
+adminAccount={
+    id:"admin",
+    role:"Admin",
+    name:"School Admin",
+    email:"admin",
+    password:"admin",
+    phone:""
+};
+
+localStorage.setItem(
+    "RAIM_ADMIN",
+    JSON.stringify(adminAccount)
+);
+
+}
+
+
+/* =====================================================
+LOGIN WINDOW
+===================================================== */
+
+function openLogin(){
+
+document.getElementById("loginOverlay")
+.style.display="flex";
+
+}
+
+function closeLogin(){
+
+document.getElementById("loginOverlay")
+.style.display="none";
+
+}
+
+function selectRole(role){
+
+selectedRole=role;
+
+document.querySelectorAll(".role")
+.forEach(function(button){
+
+button.classList.remove("active");
+
+});
+
+if(role==="Admin")
+document.getElementById("adminRole")
+.classList.add("active");
+
+if(role==="Teacher")
+document.getElementById("teacherRole")
+.classList.add("active");
+
+if(role==="Student")
+document.getElementById("studentRole")
+.classList.add("active");
+
+document.getElementById("loginError")
+.style.display="none";
+
+}
+
+
+/* =====================================================
+LOGIN
+===================================================== */
+
+function login(){
+
+const loginValue=
+document.getElementById("loginEmail")
+.value.trim();
+
+const password=
+document.getElementById("loginPassword")
+.value;
+
+const error=
+document.getElementById("loginError");
+
+error.style.display="none";
+
+
+/* =====================================================
+ADMIN
+ANY NON-EMPTY LOGIN + ANY NON-EMPTY PASSWORD
+===================================================== */
+
+if(selectedRole==="Admin"){
+
+if(loginValue==="" || password===""){
+
+error.innerText=
+"Enter any Admin login and password.";
+
+error.style.display="block";
+
+return;
+
+}
+
+currentUser={
+
+id:"admin",
+
+role:"Admin",
+
+name:loginValue,
+
+email:loginValue,
+
+password:password,
+
+phone:""
+
+};
+
+adminAccount={...currentUser};
+
+localStorage.setItem(
+"RAIM_ADMIN",
+JSON.stringify(adminAccount)
+);
+localStorage.setItem("RAIM_CURRENT_USER", JSON.stringify(currentUser));
+
+startDashboard();
+
+return;
+
+}
+
+
+/* =====================================================
+STUDENT / TEACHER
+ONLY ADMIN CREATED ACCOUNTS
+===================================================== */
+
+const account=users.find(function(user){
+
+return(
+
+user.role===selectedRole &&
+
+String(user.email)
+.toLowerCase()
+===loginValue.toLowerCase() &&
+
+String(user.password)
+===password
+
+);
+
+});
+
+
+if(!account){
+
+error.innerText=
+"Invalid account or password. Admin must register this account first.";
+
+error.style.display="block";
+
+return;
+
+}
+
+
+currentUser={...account};
+
+localStorage.setItem("RAIM_CURRENT_USER", JSON.stringify(currentUser));
+
+startDashboard();
+
+}
+
+
+/* =====================================================
+START DASHBOARD
+===================================================== */
+
+function restoreLogin(){
+
+const saved=localStorage.getItem("RAIM_CURRENT_USER");
+if(!saved)return;
+
+try{
+const session=JSON.parse(saved);
+
+if(session.role==="Admin"){
+currentUser=adminAccount;
+startDashboard();
+return;
+}
+
+const account=users.find(function(user){
+return user.id===session.id && user.role===session.role;
+});
+
+if(account){
+currentUser={...account};
+startDashboard();
+}else{
+localStorage.removeItem("RAIM_CURRENT_USER");
+}
+}catch(e){
+localStorage.removeItem("RAIM_CURRENT_USER");
+}
+}
+
+function startDashboard(){
+
+closeLogin();
+
+document.getElementById("publicSite")
+.style.display="none";
+
+document.getElementById("dashboard")
+.style.display="block";
+
+buildSidebar();
+
+updateUser();
+
+renderEverything();
+
+}
+
+
+/* =====================================================
+SIDEBAR
+===================================================== */
+
+function buildSidebar(){
+
+let html=`
+
+<button class="active"
+onclick="openPage('homePage',this)">
+🏠 Home
+</button>
+
+`;
+
+
+/* ADMIN */
+
+if(currentUser.role==="Admin"){
+
+html+=`
+
+<button onclick="openPage('studentsPage',this)">
+👨‍🎓 Student Accounts
+</button>
+
+<button onclick="openPage('teachersPage',this)">
+👨‍🏫 Teacher Accounts
+</button>
+
+<button onclick="openPage('addStudentPage',this)">
+➕ Add Student
+</button>
+
+<button onclick="openPage('addTeacherPage',this)">
+➕ Add Teacher
+</button>
+
+<button onclick="openPage('adminAttendancePage',this)">
+📅 Attendance
+</button>
+
+<button onclick="openPage('feesPage',this)">
+💰 School Fee
+</button>
+
+<button onclick="openPage('sendMessagePage',this)">
+📢 Send Message
+</button>
+
+<button onclick="openPage('aiPage',this)">
+🤖 AI Helper
+</button>
+
+<button onclick="openPage('profilePage',this)">
+👤 My Registration
+</button>
+
+<button onclick="openPage('settingsPage',this)">
+⚙️ Settings
+</button>
+
+`;
+
+}
+
+
+/* TEACHER */
+
+if(currentUser.role==="Teacher"){
+
+html+=`
+
+<button onclick="openPage('homeworkPage',this)">
+📝 Homework
+</button>
+
+<button onclick="openPage('classworkPage',this)">
+📚 Classwork
+</button>
+
+<button onclick="openPage('teacherAttendancePage',this)">
+📅 Attendance
+</button>
+
+<button onclick="openPage('messagesPage',this)">
+📢 Messages
+</button>
+
+<button onclick="openPage('aiPage',this)">
+🤖 AI Helper
+</button>
+
+<button onclick="openPage('profilePage',this)">
+👤 My Registration
+</button>
+
+<button onclick="openPage('settingsPage',this)">
+⚙️ Settings
+</button>
+
+`;
+
+}
+
+
+/* STUDENT */
+
+if(currentUser.role==="Student"){
+
+html+=`
+
+<button onclick="openPage('studentHomeworkPage',this)">
+📝 Homework
+</button>
+
+<button onclick="openPage('studentClassworkPage',this)">
+📚 Classwork
+</button>
+
+<button onclick="openPage('studentAttendancePage',this)">
+📅 Attendance
+</button>
+
+<button onclick="openPage('studentFeePage',this)">
+💰 School Fee
+</button>
+
+<button onclick="openPage('messagesPage',this)">
+📢 Messages
+</button>
+
+<button onclick="openPage('aiPage',this)">
+🤖 AI Helper
+</button>
+
+<button onclick="openPage('profilePage',this)">
+👤 My Registration
+</button>
+
+<button onclick="openPage('settingsPage',this)">
+⚙️ Settings
+</button>
+
+`;
+
+}
+
+
+html+=`
+
+<button class="logout"
+onclick="logout()">
+🚪 Logout
+</button>
+
+`;
+
+document.getElementById("sideMenu")
+.innerHTML=html;
+
+}
+
+
+/* =====================================================
+OPEN PAGE
+===================================================== */
+
+function openPage(id,button){
+
+document.querySelectorAll(".page")
+.forEach(function(page){
+
+page.classList.remove("active");
+
+});
+
+document.getElementById(id)
+.classList.add("active");
+
+document.querySelectorAll(".sideMenu button")
+.forEach(function(btn){
+
+btn.classList.remove("active");
+
+});
+
+if(button)
+button.classList.add("active");
+
+document.getElementById("sidebar")
+.classList.remove("open");
+
+}
+
+
+/* =====================================================
+USER INFORMATION
+===================================================== */
+
+function updateUser(){
+
+document.getElementById("dashboardTitle")
+.innerText=
+currentUser.role+" Dashboard";
+
+document.getElementById("topName")
+.innerText=
+currentUser.name;
+
+document.getElementById("avatar")
+.innerText=
+currentUser.name
+.charAt(0)
+.toUpperCase();
+
+document.getElementById("welcomeText")
+.innerText=
+"Welcome, "+currentUser.name+" 👋";
+
+document.getElementById("welcomeSub")
+.innerText=
+currentUser.role+" Dashboard";
+
+
+document.getElementById("settingsName")
+.value=currentUser.name;
+
+document.getElementById("settingsEmail")
+.value=currentUser.email;
+
+document.getElementById("settingsPassword")
+.value=currentUser.password;
+
+document.getElementById("settingsPhone")
+.value=currentUser.phone || "";
+
+
+let html="";
+
+html+=profileBox(
+"Name",
+currentUser.name
+);
+
+html+=profileBox(
+"Login / Email",
+currentUser.email
+);
+
+html+=profileBox(
+"Password",
+currentUser.password
+);
+
+html+=profileBox(
+"Phone",
+currentUser.phone || ""
+);
+
+
+if(currentUser.role==="Student"){
+
+html+=profileBox(
+"Grade",
+currentUser.grade
+);
+
+html+=profileBox(
+"Section",
+currentUser.section
+);
+
+}
+
+if(currentUser.role==="Teacher"){
+
+html+=profileBox(
+"Subject",
+currentUser.subject || ""
+);
+
+}
+
+document.getElementById("profileFields")
+.innerHTML=html;
+
+}
+
+
+function profileBox(title,value){
+
+return`
+
+<div class="account">
+
+<span>${escapeHTML(title)}</span>
+
+<strong>
+${escapeHTML(value || "")}
+</strong>
+
+</div>
+
+`;
+
+}
+
+
+/* =====================================================
+ADD STUDENT
+===================================================== */
+
+function registerStudent(){
+
+const name=
+document.getElementById("studentName")
+.value.trim();
+
+const email=
+document.getElementById("studentEmail")
+.value.trim();
+
+const password=
+document.getElementById("studentPassword")
+.value;
+
+const phone=
+document.getElementById("studentPhone")
+.value.trim();
+
+const grade=
+document.getElementById("studentGrade")
+.value;
+
+const section=
+document.getElementById("studentSection")
+.value;
+
+
+if(!name || !email || !password || !phone){
+
+alert("Please fill all student information.");
+
+return;
+
+}
+
+
+if(
+users.some(function(user){
+
+return String(user.email)
+.toLowerCase()===email.toLowerCase();
+
+})
+){
+
+alert("This login is already registered.");
+
+return;
+
+}
+
+
+users.push({
+
+id:Date.now(),
+
+role:"Student",
+
+name:name,
+
+email:email,
+
+password:password,
+
+phone:phone,
+
+grade:grade,
+
+section:section
+
+});
+
+
+saveData();
+
+
+document.getElementById("studentName").value="";
+document.getElementById("studentEmail").value="";
+document.getElementById("studentPassword").value="";
+document.getElementById("studentPhone").value="";
+
+
+renderEverything();
+
+alert("Student account created successfully.");
+
+}
+
+
+/* =====================================================
+ADD TEACHER
+===================================================== */
+
+function registerTeacher(){
+
+const name=
+document.getElementById("teacherName")
+.value.trim();
+
+const email=
+document.getElementById("teacherEmail")
+.value.trim();
+
+const password=
+document.getElementById("teacherPassword")
+.value;
+
+const phone=
+document.getElementById("teacherPhone")
+.value.trim();
+
+const subject=
+document.getElementById("teacherSubject")
+.value.trim();
+
+
+if(!name || !email || !password || !phone){
+
+alert("Please fill all teacher information.");
+
+return;
+
+}
+
+
+if(
+users.some(function(user){
+
+return String(user.email)
+.toLowerCase()===email.toLowerCase();
+
+})
+){
+
+alert("This login is already registered.");
+
+return;
+
+}
+
+
+users.push({
+
+id:Date.now(),
+
+role:"Teacher",
+
+name:name,
+
+email:email,
+
+password:password,
+
+phone:phone,
+
+subject:subject
+
+});
+
+
+saveData();
+
+
+document.getElementById("teacherName").value="";
+document.getElementById("teacherEmail").value="";
+document.getElementById("teacherPassword").value="";
+document.getElementById("teacherPhone").value="";
+document.getElementById("teacherSubject").value="";
+
+
+renderEverything();
+
+alert("Teacher account created successfully.");
+
+}
+
+
+/* =====================================================
+STUDENT ACCOUNTS
+===================================================== */
+
+function renderStudents(){
+
+const box=
+document.getElementById("studentNames");
+
+if(!box)return;
+
+const students=
+users.filter(function(user){
+
+return user.role==="Student";
+
+});
+
+
+if(!students.length){
+
+box.innerHTML=
+"<p>No student accounts yet.</p>";
+
+return;
+
+}
+
+
+box.innerHTML=
+students.map(function(student){
+
+return`
+
+<div class="account clickable"
+onclick="showStudent(${student.id})">
+
+<span>Student</span>
+
+<strong>
+${escapeHTML(student.name)}
+</strong>
+
+</div>
+
+`;
+
+}).join("");
+
+}
+
+
+function showStudent(id){
+
+const student=
+users.find(function(user){
+
+return user.id===id;
+
+});
+
+if(!student)return;
+
+
+document.getElementById("studentDetails")
+.innerHTML=`
+
+<div class="panel"
+style="margin-top:18px">
+
+<button class="btn" style="float:right;background:#dc2626;color:white" onclick="removeAccount(${student.id}, 'Student')">🗑️ Remove Student</button>
+
+<h3>Student Registration</h3>
+
+<div class="accountGrid">
+
+${profileBox("Name",student.name)}
+
+${profileBox("Login / Email",student.email)}
+
+${profileBox("Password",student.password)}
+
+${profileBox("Phone",student.phone)}
+
+${profileBox("Grade",student.grade)}
+
+${profileBox("Section",student.section)}
+
+</div>
+
+</div>
+
+`;
+
+}
+
+
+/* =====================================================
+TEACHER ACCOUNTS
+===================================================== */
+
+function renderTeachers(){
+
+const box=
+document.getElementById("teacherNames");
+
+if(!box)return;
+
+const teachers=
+users.filter(function(user){
+
+return user.role==="Teacher";
+
+});
+
+
+if(!teachers.length){
+
+box.innerHTML=
+"<p>No teacher accounts yet.</p>";
+
+return;
+
+}
+
+
+box.innerHTML=
+teachers.map(function(teacher){
+
+return`
+
+<div class="account clickable"
+onclick="showTeacher(${teacher.id})">
+
+<span>Teacher</span>
+
+<strong>
+${escapeHTML(teacher.name)}
+</strong>
+
+</div>
+
+`;
+
+}).join("");
+
+}
+
+
+function showTeacher(id){
+
+const teacher=
+users.find(function(user){
+
+return user.id===id;
+
+});
+
+if(!teacher)return;
+
+
+document.getElementById("teacherDetails")
+.innerHTML=`
+
+<div class="panel"
+style="margin-top:18px">
+
+<button class="btn" style="float:right;background:#dc2626;color:white" onclick="removeAccount(${teacher.id}, 'Teacher')">🗑️ Remove Teacher</button>
+
+<h3>Teacher Registration</h3>
+
+<div class="accountGrid">
+
+${profileBox("Name",teacher.name)}
+
+${profileBox("Login / Email",teacher.email)}
+
+${profileBox("Password",teacher.password)}
+
+${profileBox("Phone",teacher.phone)}
+
+${profileBox("Subject",teacher.subject || "")}
+
+</div>
+
+</div>
+
+`;
+
+}
+
+
+/* =====================================================
+REMOVE STUDENT / TEACHER
+===================================================== */
+
+function removeAccount(id, role){
+
+if(!currentUser || currentUser.role !== "Admin"){
+alert("Only Admin can remove accounts.");
+return;
+}
+
+const account=users.find(function(user){
+return user.id===id && user.role===role;
+});
+
+if(!account)return;
+
+if(!confirm("Remove " + account.name + " from RAIM? You can add the account again later."))return;
+
+users=users.filter(function(user){
+return user.id!==id;
+});
+
+saveData();
+
+document.getElementById(role === "Student" ? "studentDetails" : "teacherDetails").innerHTML="<p>Account removed. The Admin can add this person again later.</p>";
+
+renderStudents();
+renderTeachers();
+renderFeeStudents();
+loadAttendanceStudents();
+
+alert(role + " removed from RAIM. The account is not permanently locked; Admin can create it again later.");
+}
+
+
+/* =====================================================
+HOMEWORK
+===================================================== */
+
+function addHomework(){
+
+const text=
+document.getElementById("hwText")
+.value.trim();
+
+if(!text){
+
+alert("Write the homework first.");
+
+return;
+
+}
+
+
+homework.push({
+
+id:Date.now(),
+
+teacherId:currentUser.id,
+
+teacherName:currentUser.name,
+
+grade:
+document.getElementById("hwGrade").value,
+
+section:
+document.getElementById("hwSection").value,
+
+text:text,
+
+date:
+document.getElementById("hwDate").value
+
+});
+
+
+saveData();
+
+document.getElementById("hwText").value="";
+
+renderEverything();
+
+alert("Homework added successfully.");
+
+}
+
+
+function renderTeacherHomework(){
+
+const box=
+document.getElementById("teacherHomeworkList");
+
+if(!box)return;
+
+
+const data=
+homework.filter(function(item){
+
+return item.teacherId===currentUser.id;
+
+});
+
+
+if(!data.length){
+
+box.innerHTML="<p>No homework added yet.</p>";
+
+return;
+
+}
+
+
+box.innerHTML=
+data.map(function(item){
+
+return`
+
+<div class="listItem">
+
+<div>
+
+<strong>
+${escapeHTML(item.text)}
+</strong>
+
+<br>
+
+<small>
+${escapeHTML(item.grade)}
+-
+Section ${escapeHTML(item.section)}
+-
+Due:
+${escapeHTML(item.date || "Not set")}
+</small>
+
+</div>
+
+</div>
+
+`;
+
+}).join("");
+
+}
+
+
+/* =====================================================
+CLASSWORK
+===================================================== */
+
+function addClasswork(){
+
+const text=
+document.getElementById("cwText")
+.value.trim();
+
+if(!text){
+
+alert("Write the classwork first.");
+
+return;
+
+}
+
+
+classwork.push({
+
+id:Date.now(),
+
+teacherId:currentUser.id,
+
+teacherName:currentUser.name,
+
+grade:
+document.getElementById("cwGrade").value,
+
+section:
+document.getElementById("cwSection").value,
+
+text:text
+
+});
+
+
+saveData();
+
+document.getElementById("cwText").value="";
+
+renderEverything();
+
+alert("Classwork added successfully.");
+
+}
+
+
+function renderTeacherClasswork(){
+
+const box=
+document.getElementById("teacherClassworkList");
+
+if(!box)return;
+
+
+const data=
+classwork.filter(function(item){
+
+return item.teacherId===currentUser.id;
+
+});
+
+
+if(!data.length){
+
+box.innerHTML="<p>No classwork added yet.</p>";
+
+return;
+
+}
+
+
+box.innerHTML=
+data.map(function(item){
+
+return`
+
+<div class="listItem">
+
+<div>
+
+<strong>
+${escapeHTML(item.text)}
+</strong>
+
+<br>
+
+<small>
+${escapeHTML(item.grade)}
+-
+Section ${escapeHTML(item.section)}
+</small>
+
+</div>
+
+</div>
+
+`;
+
+}).join("");
+
+}
+
+
+/* =====================================================
+ATTENDANCE
+===================================================== */
+
+function loadAttendanceStudents(){
+
+const select=
+document.getElementById("attendanceStudent");
+
+if(!select)return;
+
+
+const students=
+users.filter(function(user){
+
+return user.role==="Student";
+
+});
+
+
+select.innerHTML=
+students.map(function(student){
+
+return`
+
+<option value="${student.id}">
+
+${escapeHTML(student.name)}
+-
+${escapeHTML(student.grade)}
+-
+${escapeHTML(student.section)}
+
+</option>
+
+`;
+
+}).join("");
+
+}
+
+
+function markAttendance(){
+
+const studentId=
+Number(
+document.getElementById("attendanceStudent")
+.value
+);
+
+const student=
+users.find(function(user){
+
+return user.id===studentId;
+
+});
+
+if(!student)return;
+
+
+attendance.push({
+
+id:Date.now(),
+
+studentId:student.id,
+
+studentName:student.name,
+
+grade:student.grade,
+
+section:student.section,
+
+teacherName:currentUser.name,
+
+status:
+document.getElementById("attendanceStatus").value,
+
+date:
+new Date().toLocaleDateString()
+
+});
+
+
+saveData();
+
+renderEverything();
+
+alert("Attendance saved.");
+
+}
+
+
+function renderAdminAttendance(){
+
+const box=
+document.getElementById("adminAttendanceList");
+
+if(!box)return;
+
+
+if(!attendance.length){
+
+box.innerHTML=
+"<p>No attendance records yet.</p>";
+
+return;
+
+}
+
+
+box.innerHTML=
+attendance.map(function(item){
+
+return`
+
+<div class="listItem">
+
+<div>
+
+<strong>
+${escapeHTML(item.studentName)}
+</strong>
+
+<br>
+
+<small>
+${escapeHTML(item.grade)}
+-
+Section ${escapeHTML(item.section)}
+<br>
+Teacher:
+${escapeHTML(item.teacherName)}
+<br>
+${escapeHTML(item.date)}
+</small>
+
+</div>
+
+<strong>
+${escapeHTML(item.status)}
+</strong>
+
+</div>
+
+`;
+
+}).join("");
+
+}
+
+
+/* =====================================================
+FEES
+===================================================== */
+
+function renderFeeStudents(){
+
+const box=
+document.getElementById("feeStudents");
+
+if(!box)return;
+
+
+const students=
+users.filter(function(user){
+
+return user.role==="Student";
+
+});
+
+
+box.innerHTML=
+students.map(function(student){
+
+return`
+
+<div class="account clickable"
+onclick="showFee(${student.id})">
+
+<span>Student</span>
+
+<strong>
+${escapeHTML(student.name)}
+</strong>
+
+</div>
+
+`;
+
+}).join("");
+
+}
+
+
+function showFee(id){
+
+const student=
+users.find(function(user){
+
+return user.id===id;
+
+});
+
+if(!student)return;
+
+
+const records=
+fees.filter(function(fee){
+
+return fee.studentId===id;
+
+});
+
+
+let html=`
+
+<div class="panel"
+style="margin-top:18px">
+
+<h3>
+${escapeHTML(student.name)}
+- School Fee
+</h3>
+
+`;
+
+
+if(records.length){
+
+records.forEach(function(fee){
+
+html+=`
+
+<div class="listItem">
+
+<div>
+
+<strong>
+Fee: ${escapeHTML(fee.amount)}
+</strong>
+
+<br>
+
+<small>
+${escapeHTML(fee.message || "")}
+</small>
+
+<br>
+
+<small>
+${escapeHTML(fee.date)}
+</small>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}else{
+
+html+=
+"<p>No fee added yet.</p>";
+
+}
+
+
+html+=`
+
+<hr
+style="margin:20px 0;border:0;border-top:1px solid #ddd">
+
+<label>Fee Amount</label>
+
+<input id="feeAmount"
+type="number"
+placeholder="Enter amount">
+
+<label>Fee Message</label>
+
+<textarea id="feeMessage"
+placeholder="Fee message"></textarea>
+
+<button class="btn primary"
+style="margin-top:12px"
+onclick="addFee(${id})">
+
+Add Fee
+
+</button>
+
+</div>
+
+`;
+
+document.getElementById("feeDetails")
+.innerHTML=html;
+
+}
+
+
+function addFee(id){
+
+const amount=
+document.getElementById("feeAmount")
+.value;
+
+const message=
+document.getElementById("feeMessage")
+.value.trim();
+
+if(!amount){
+
+alert("Enter the fee amount.");
+
+return;
+
+}
+
+
+const student=
+users.find(function(user){
+
+return user.id===id;
+
+});
+
+
+fees.push({
+
+id:Date.now(),
+
+studentId:id,
+
+studentName:student.name,
+
+amount:amount,
+
+message:message,
+
+date:new Date().toLocaleDateString()
+
+});
+
+
+saveData();
+
+showFee(id);
+
+alert("Fee added successfully.");
+
+}
+
+
+/* =====================================================
+MESSAGES
+===================================================== */
+
+function sendMessage(){
+
+const text=
+document.getElementById("messageText")
+.value.trim();
+
+if(!text){
+
+alert("Write a message first.");
+
+return;
+
+}
+
+
+messages.push({
+
+id:Date.now(),
+
+sender:"School Admin",
+
+text:text,
+
+date:new Date().toLocaleDateString()
+
+});
+
+
+saveData();
+
+document.getElementById("messageText").value="";
+
+renderMessages();
+
+alert("Message sent.");
+
+}
+
+
+function renderMessages(){
+
+const html=messages.length
+
+?messages.map(function(message){
+
+return`
+
+<div class="listItem">
+
+<div>
+
+<strong>
+${escapeHTML(message.sender)}
+</strong>
+
+<br>
+
+${escapeHTML(message.text)}
+
+<br>
+
+<small>
+${escapeHTML(message.date)}
+</small>
+
+</div>
+
+</div>
+
+`;
+
+}).join("")
+
+:"<p>No messages yet.</p>";
+
+
+const sent=
+document.getElementById("sentMessages");
+
+const received=
+document.getElementById("messageList");
+
+if(sent)
+sent.innerHTML=html;
+
+if(received)
+received.innerHTML=html;
+
+}
+
+
+/* =====================================================
+STUDENT DATA
+===================================================== */
+
+function renderStudentData(){
+
+if(currentUser.role!=="Student")
+return;
+
+
+const hw=
+homework.filter(function(item){
+
+return(
+item.grade===currentUser.grade &&
+item.section===currentUser.section
+);
+
+});
+
+
+document.getElementById("studentHomeworkList")
+.innerHTML=
+
+hw.length
+
+?hw.map(function(item){
+
+return`
+
+<div class="listItem">
+
+<div>
+
+<strong>
+${escapeHTML(item.text)}
+</strong>
+
+<br>
+
+<small>
+Teacher:
+${escapeHTML(item.teacherName)}
+</small>
+
+</div>
+
+</div>
+
+`;
+
+}).join("")
+
+:"<p>No homework yet.</p>";
+
+
+const cw=
+classwork.filter(function(item){
+
+return(
+item.grade===currentUser.grade &&
+item.section===currentUser.section
+);
+
+});
+
+
+document.getElementById("studentClassworkList")
+.innerHTML=
+
+cw.length
+
+?cw.map(function(item){
+
+return`
+
+<div class="listItem">
+
+<div>
+
+<strong>
+${escapeHTML(item.text)}
+</strong>
+
+<br>
+
+<small>
+Teacher:
+${escapeHTML(item.teacherName)}
+</small>
+
+</div>
+
+</div>
+
+`;
+
+}).join("")
+
+:"<p>No classwork yet.</p>";
+
+
+const att=
+attendance.filter(function(item){
+
+return item.studentId===currentUser.id;
+
+});
+
+
+document.getElementById("studentAttendanceList")
+.innerHTML=
+
+att.length
+
+?att.map(function(item){
+
+return`
+
+<div class="listItem">
+
+<span>
+${escapeHTML(item.date)}
+</span>
+
+<strong>
+${escapeHTML(item.status)}
+</strong>
+
+</div>
+
+`;
+
+}).join("")
+
+:"<p>No attendance records.</p>";
+
+
+const studentFees=
+fees.filter(function(fee){
+
+return fee.studentId===currentUser.id;
+
+});
+
+
+document.getElementById("studentFeeContent")
+.innerHTML=
+
+studentFees.length
+
+?studentFees.map(function(fee){
+
+return`
+
+<div class="card">
+
+<small>School Fee</small>
+
+<h2>
+${escapeHTML(fee.amount)}
+</h2>
+
+<p>
+${escapeHTML(fee.message || "")}
+</p>
+
+<small>
+${escapeHTML(fee.date)}
+</small>
+
+</div>
+
+`;
+
+}).join("")
+
+:"<p>No fee information yet.</p>";
+
+}
+
+
+/* =====================================================
+AI HELPER
+===================================================== */
+
+function askAI(){
+
+const input=
+document.getElementById("aiInput");
+
+const question=
+input.value.trim();
+
+if(!question)return;
+
+
+const chat=
+document.getElementById("aiChat");
+
+
+chat.innerHTML+=`
+
+<div class="aiMsg aiUser">
+
+${escapeHTML(question)}
+
+</div>
+
+`;
+
+
+const q=
+question.toLowerCase();
+
+let answer=
+"I can help with school management, homework, classwork, attendance, fees and general questions.";
+
+
+if(q.includes("hello") || q.includes("hi")){
+
+answer=
+"Hello! 👋 How can I help you today?";
+
+}
+
+else if(q.includes("homework")){
+
+answer=
+"Homework is added by teachers and appears for students according to their grade and section.";
+
+}
+
+else if(q.includes("classwork")){
+
+answer=
+"Teachers can add classwork for a selected grade and section.";
+
+}
+
+else if(q.includes("attendance")){
+
+answer=
+"Teachers mark attendance. Admin can view attendance and students can view their own attendance.";
+
+}
+
+else if(q.includes("fee")){
+
+answer=
+"Admin adds student fees. Students can view their own fee information.";
+
+}
+
+else if(q.includes("student")){
+
+answer=
+"Students are created by Admin and can only log in using their Admin-created credentials.";
+
+}
+
+else if(q.includes("teacher")){
+
+answer=
+"Teachers are created by Admin and can only log in using their Admin-created credentials.";
+
+}
+
+
+setTimeout(function(){
+
+chat.innerHTML+=`
+
+<div class="aiMsg aiBot">
+
+${escapeHTML(answer)}
+
+</div>
+
+`;
+
+chat.scrollTop=chat.scrollHeight;
+
+},250);
+
+
+input.value="";
+
+}
+
+
+/* =====================================================
+HOME
+===================================================== */
+
+function renderHome(){
+
+const cards=
+document.getElementById("homeCards");
+
+
+if(currentUser.role==="Admin"){
+
+cards.innerHTML=`
+
+<div class="card">
+
+<small>Students</small>
+
+<h2>
+${users.filter(u=>u.role==="Student").length}
+</h2>
+
+</div>
+
+<div class="card">
+
+<small>Teachers</small>
+
+<h2>
+${users.filter(u=>u.role==="Teacher").length}
+</h2>
+
+</div>
+
+<div class="card">
+
+<small>Attendance</small>
+
+<h2>${attendance.length}</h2>
+
+</div>
+
+<div class="card">
+
+<small>Messages</small>
+
+<h2>${messages.length}</h2>
+
+</div>
+
+`;
+
+}
+
+
+else if(currentUser.role==="Teacher"){
+
+cards.innerHTML=`
+
+<div class="card">
+
+<small>Homework</small>
+
+<h2>
+${homework.filter(h=>h.teacherId===currentUser.id).length}
+</h2>
+
+</div>
+
+<div class="card">
+
+<small>Classwork</small>
+
+<h2>
+${classwork.filter(c=>c.teacherId===currentUser.id).length}
+</h2>
+
+</div>
+
+<div class="card">
+
+<small>Attendance</small>
+
+<h2>
+${attendance.filter(a=>a.teacherName===currentUser.name).length}
+</h2>
+
+</div>
+
+<div class="card">
+
+<small>Students</small>
+
+<h2>
+${users.filter(u=>u.role==="Student").length}
+</h2>
+
+</div>
+
+`;
+
+}
+
+
+else{
+
+const hw=
+homework.filter(h=>
+h.grade===currentUser.grade &&
+h.section===currentUser.section
+).length;
+
+const cw=
+classwork.filter(c=>
+c.grade===currentUser.grade &&
+c.section===currentUser.section
+).length;
+
+const att=
+attendance.filter(a=>
+a.studentId===currentUser.id
+).length;
+
+
+cards.innerHTML=`
+
+<div class="card">
+
+<small>Homework</small>
+
+<h2>${hw}</h2>
+
+</div>
+
+<div class="card">
+
+<small>Classwork</small>
+
+<h2>${cw}</h2>
+
+</div>
+
+<div class="card">
+
+<small>Attendance</small>
+
+<h2>${att}</h2>
+
+</div>
+
+<div class="card">
+
+<small>Messages</small>
+
+<h2>${messages.length}</h2>
+
+</div>
+
+`;
+
+}
+
+
+document.getElementById("recentInfo")
+.innerHTML=`
+
+<div class="listItem">
+👨‍🎓 Students:
+${users.filter(u=>u.role==="Student").length}
+</div>
+
+<div class="listItem">
+👨‍🏫 Teachers:
+${users.filter(u=>u.role==="Teacher").length}
+</div>
+
+<div class="listItem">
+📅 Attendance:
+${attendance.length}
+</div>
+
+`;
+
+
+document.getElementById("quickInfo")
+.innerHTML=`
+
+<div class="listItem">
+🏫 RAIM School
+</div>
+
+<div class="listItem">
+🔐 ${escapeHTML(currentUser.role)} Account
+</div>
+
+<div class="listItem">
+📚 School Management
+</div>
+
+`;
+
+}
+
+
+/* =====================================================
+SETTINGS
+===================================================== */
+
+function saveSettings(){
+
+const name=
+document.getElementById("settingsName")
+.value.trim();
+
+const email=
+document.getElementById("settingsEmail")
+.value.trim();
+
+const password=
+document.getElementById("settingsPassword")
+.value;
+
+const phone=
+document.getElementById("settingsPhone")
+.value.trim();
+
+
+if(!name || !email || !password){
+
+alert("Name, login and password are required.");
+
+return;
+
+}
+
+
+/* ADMIN */
+
+if(currentUser.role==="Admin"){
+
+adminAccount.name=name;
+adminAccount.email=email;
+adminAccount.password=password;
+adminAccount.phone=phone;
+
+currentUser={...adminAccount};
+
+localStorage.setItem(
+"RAIM_ADMIN",
+JSON.stringify(adminAccount)
+);
+
+}
+
+
+/* STUDENT / TEACHER */
+
+else{
+
+const duplicate=
+users.some(function(user){
+
+return(
+user.id!==currentUser.id &&
+String(user.email).toLowerCase()===
+email.toLowerCase()
+);
+
+});
+
+
+if(duplicate){
+
+alert("That login is already being used.");
+
+return;
+
+}
+
+
+users=users.map(function(user){
+
+if(user.id===currentUser.id){
+
+return{
+
+...user,
+
+name:name,
+
+email:email,
+
+password:password,
+
+phone:phone
+
+};
+
+}
+
+return user;
+
+});
+
+
+currentUser=
+users.find(function(user){
+
+return user.id===currentUser.id;
+
+});
+
+
+saveData();
+
+}
+
+
+updateUser();
+
+buildSidebar();
+
+alert("Account information updated.");
+
+}
+
+
+/* =====================================================
+SAVE
+===================================================== */
+
+function saveData(){
+
+localStorage.setItem(
+"RAIM_USERS",
+JSON.stringify(users)
+);
+
+localStorage.setItem(
+"RAIM_HOMEWORK",
+JSON.stringify(homework)
+);
+
+localStorage.setItem(
+"RAIM_CLASSWORK",
+JSON.stringify(classwork)
+);
+
+localStorage.setItem(
+"RAIM_ATTENDANCE",
+JSON.stringify(attendance)
+);
+
+localStorage.setItem(
+"RAIM_FEES",
+JSON.stringify(fees)
+);
+
+localStorage.setItem(
+"RAIM_MESSAGES",
+JSON.stringify(messages)
+);
+
+}
+
+
+/* =====================================================
+LOGOUT
+===================================================== */
+
+function logout(){
+
+localStorage.removeItem("RAIM_CURRENT_USER");
+currentUser=null;
+
+document.getElementById("dashboard")
+.style.display="none";
+
+document.getElementById("publicSite")
+.style.display="block";
+
+document.getElementById("loginEmail")
+.value="";
+
+document.getElementById("loginPassword")
+.value="";
+
+selectedRole="Admin";
+
+selectRole("Admin");
+
+}
+
+
+/* =====================================================
+RENDER EVERYTHING
+===================================================== */
+
+function renderEverything(){
+
+renderStudents();
+
+renderTeachers();
+
+renderAdminAttendance();
+
+renderFeeStudents();
+
+renderMessages();
+
+loadAttendanceStudents();
+
+renderTeacherHomework();
+
+renderTeacherClasswork();
+
+renderStudentData();
+
+renderHome();
+
+}
+
+
+/* =====================================================
+MOBILE SIDEBAR
+===================================================== */
+
+function toggleSidebar(){
+
+document.getElementById("sidebar")
+.classList.toggle("open");
+
+}
+
+
+/* =====================================================
+HTML SECURITY
+===================================================== */
+
+function escapeHTML(value){
+
+return String(value ?? "")
+.replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;")
+.replace(/"/g,"&quot;")
+.replace(/'/g,"&#039;");
+
+}
+
+
+
+document.addEventListener("DOMContentLoaded", function(){
+restoreLogin();
+});
+
+</script>
+
+</body>
+</html>
